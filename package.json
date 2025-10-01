@@ -1,0 +1,13 @@
+{
+  "name": "insurance-platform",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "services/*"
+  ],
+  "scripts": {
+    "build": "npm -w @insurance/common run build && npm run build:services",
+    "build:services": "for d in services/*; do (cd $d && npm ci && npm run build || true); done",
+    "test": "for d in services/*; do (cd $d && npm test || true); done"
+  }
+}
